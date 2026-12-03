@@ -1,0 +1,223 @@
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% Kodowanie i język polski
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+
+% Pakiety matematyczne i graficzne
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{mwe} % Zapewnia wbudowany obrazek example-image-a (działa od razu w Overleafie)
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+% Motyw i kolorystyka prezentacji
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{} % Ukrycie zbędnych ikonek nawigacji
+
+% Metadane prezentacji (Slajd 1)
+\title[Algorytmy grafowe]{Algorytmy wyszukiwania najkrótszych ścieżek}
+\subtitle{Analiza teoretyczna, złożoność i zastosowania}
+\author{Ida Siudzińska}
+\institute[Uniwersytet Wrocławski]{Wydział Fizyki i Astronomii}
+\date{\today}
+
+\begin{document}
+
+% ==========================================
+% SLAJD 1: Slajd tytułowy
+% ==========================================
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ==========================================
+% SLAJD 2: Spis treści
+% ==========================================
+\begin{frame}
+    \frametitle{Plan prezentacji}
+    \tableofcontents
+\end{frame}
+
+% ==========================================
+% SEKCJA 1
+% ==========================================
+\section{Wprowadzenie do teorii grafów}
+
+% SLAJD 3: Definicje i bloki
+\begin{frame}
+    \frametitle{Podstawowe pojęcia i model matematyczny}
+    
+    \begin{block}{Definicja grafu ważonego}
+        Grafem ważonym nazywamy trójkę $G = (V, E, w)$, gdzie:
+        \begin{itemize}
+            \item $V$ to niepusty zbiór wierzchołków (węzłów),
+            \item $E \subseteq V \times V$ to zbiór krawędzi łączących wierzchołki,
+            \item $w: E \to \mathbb{R}$ to funkcja przypisująca każdej krawędzi określoną wagę.
+        \end{itemize}
+    \end{block}
+
+    \begin{exampleblock}{Interpretacja praktyczna}
+        W systemach nawigacji GPS wierzchołkami są skrzyżowania, krawędziami odcinki dróg, a funkcją wagi $w(u,v)$ jest czas przejazdu lub dystans w kilometrach.
+    \end{exampleblock}
+\end{frame}
+
+% SLAJD 4: Dwie kolumny + grafika zewnętrzna (graphicx)
+\begin{frame}
+    \frametitle{Reprezentacja grafów w pamięci komputera}
+    
+    \begin{columns}[T] % Wyrównanie kolumn do góry
+        \begin{column}{0.52\textwidth}
+            Wybór struktury danych wpływa bezpośrednio na zużycie pamięci oraz czas działania algorytmu:
+            \begin{itemize}
+                \item \textbf{Macierz sąsiedztwa:} tablica o wymiarach $|V| \times |V|$. Złożoność pamięciowa wynosi $\Theta(V^2)$.
+                \item \textbf{Lista sąsiedztwa:} tablica list przechowująca tylko istniejące krawędzie. Złożoność pamięciowa to $\Theta(V + E)$.
+            \end{itemize}
+            \vspace{0.3cm}
+            Dla grafów rzadkich ($|E| \ll |V|^2$) lista sąsiedztwa jest znacznie wydajniejsza.
+        \end{column}
+        
+        \begin{column}{0.44\textwidth}
+            \centering
+            % Aby użyć własnego pliku, wgraj go do Overleafa i zamień 'example-image-a' na nazwę pliku (np. 'graf.png')
+            \includegraphics[width=\textwidth]{example-image-a}
+            \scriptsize{\textit{Rys. 1: Schematyczny model sieci węzłów (przykładowa grafika).}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==========================================
+% SEKCJA 2
+% ==========================================
+\section{Algorytm Dijkstry}
+
+% SLAJD 5: Zasada działania (Lista numerowana)
+\begin{frame}
+    \frametitle{Kroki algorytmu Dijkstry}
+    Algorytm rozwiązuje problem najkrótszej ścieżki z jednego źródła $s \in V$ dla grafów o nieujemnych wagach krawędzi.
+    
+    \vspace{0.3cm}
+    \begin{enumerate}
+        \item \textbf{Inicjalizacja:} Ustaw odległość do źródła $d[s] = 0$, a dla pozostałych wierzchołków $d[v] = \infty$.
+        \item \textbf{Kolejka priorytetowa:} Umieść wszystkie wierzchołki w kolejce $Q$ uporządkowanej według wartości $d[v]$.
+        \item \textbf{Wybór minimum:} Wyjmij z kolejki wierzchołek $u$ o najmniejszym oszacowaniu odległości.
+        \item \textbf{Relaksacja krawędzi:} Dla każdego sąsiada $v$ wierzchołka $u$ zaktualizuj odległość, jeśli znaleziono krótszą drogę.
+        \item \textbf{Iteracja:} Powtarzaj kroki 3--4, dopóki kolejka $Q$ nie będzie pusta.
+    \end{enumerate}
+\end{frame}
+
+% SLAJD 6: Wzory matematyczne i alertblock
+\begin{frame}
+    \frametitle{Operacja relaksacji i ograniczenia}
+    
+    Kluczowym elementem algorytmu jest proces \textbf{relaksacji} krawędzi $(u, v) \in E$:
+    \begin{equation}
+        d[v] = \min\Big( d[v], \; d[u] + w(u, v) \Big)
+    \end{equation}
+    
+    Warunek poprawności (nierówność trójkąta dla najkrótszych ścieżek $\delta$):
+    \begin{equation}
+        \forall (u, v) \in E: \quad \delta(s, v) \le \delta(s, u) + w(u, v)
+    \end{equation}
+
+    \begin{alertblock}{Uwaga: Ujemne wagi krawędzi!}
+        Algorytm Dijkstry \textbf{nie działa poprawnie} dla grafów zawierających krawędzie o ujemnych wagach ($w(u,v) < 0$). Zachłanny wybór wierzchołka może zablokować późniejsze znalezienie tańszej ścieżki.
+    \end{alertblock}
+\end{frame}
+
+% SLAJD 7: Grafika wektorowa (TikZ) przedstawiająca przykład grafu
+\begin{frame}
+    \frametitle{Wizualizacja grafu skierowanego z wagami}
+    
+    \begin{columns}[c]
+        \begin{column}{0.55\textwidth}
+            \centering
+            \begin{tikzpicture}[
+                node distance=2cm,
+                vertex/.style={circle, draw=blue!70!black, fill=blue!10, thick, minimum size=8mm},
+                edge/.style={-{Stealth[scale=1.2]}, thick}
+            ]
+                \node[vertex] (S) {$S$};
+                \node[vertex] (A) [above right=1cm and 1.8cm of S] {$A$};
+                \node[vertex] (B) [below right=1cm and 1.8cm of S] {$B$};
+                \node[vertex] (T) [below right=1cm and 1.8cm of A] {$T$};
+
+                \draw[edge] (S) -- node[above left] {$4$} (A);
+                \draw[edge] (S) -- node[below left] {$2$} (B);
+                \draw[edge] (B) -- node[left] {$1$} (A);
+                \draw[edge] (A) -- node[above right] {$3$} (T);
+                \draw[edge] (B) -- node[below right] {$7$} (T);
+            \end{tikzpicture}
+        \end{column}
+        
+        \begin{column}{0.42\textwidth}
+            \begin{exampleblock}{Analiza ścieżki $S \to T$}
+                \begin{itemize}
+                    \item Bezpośrednio przez $A$: $4 + 3 = 7$
+                    \item Bezpośrednio przez $B$: $2 + 7 = 9$
+                    \item Ścieżka optymalna ($S \to B \to A \to T$):
+                    $$2 + 1 + 3 = 6$$
+                \end{itemize}
+            \end{exampleblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==========================================
+% SEKCJA 3
+% ==========================================
+\section{Złożoność obliczeniowa i porównanie}
+
+% SLAJD 8: Złożoność obliczeniowa
+\begin{frame}
+    \frametitle{Analiza złożoności czasowej}
+    Złożoność algorytmu Dijkstry zależy bezpośrednio od implementacji kolejki priorytetowej $Q$:
+    
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item \textbf{Zwykła tablica:} wyszukiwanie minimum zajmuje $O(V)$, co daje łączną złożoność:
+        $$T(V, E) = O(V^2 + E) = O(V^2)$$
+        \item \textbf{Kopiec binarny:} operacje \texttt{Extract-Min} oraz \texttt{Decrease-Key} działają w czasie $O(\log V)$:
+        $$T(V, E) = O\big((V + E) \log V\big)$$
+        \item \textbf{Kopiec Fibonacciego:} zamortyzowany czas zmniejszania klucza wynosi $O(1)$:
+        $$T(V, E) = O(E + V \log V)$$
+    \end{itemize}
+\end{frame}
+
+% SLAJD 9: Porównanie z algorytmem Bellmana-Forda
+\begin{frame}
+    \frametitle{Alternatywa: Algorytm Bellmana-Forda}
+    
+    Gdy w grafie występują krawędzie o ujemnych wagach, stosujemy algorytm Bellmana-Forda.
+    
+    \vspace{0.2cm}
+    \begin{block}{Zasada działania}
+        Algorytm wykonuje relaksację \textbf{wszystkich} krawędzi dokładnie $|V| - 1$ razy. Jego złożoność czasowa wynosi:
+        $$T(V, E) = O(V \cdot E)$$
+    \end{block}
+    
+    \begin{alertblock}{Wykrywanie cykli o ujemnej wadze}
+        Jeżeli w $|V|$-tej iteracji którakolwiek odległość $d[v]$ ulegnie zmniejszeniu, oznacza to istnienie cyklu o ujemnej sumie wag, a najkrótsza ścieżka nie istnieje ($-\infty$).
+    \end{alertblock}
+\end{frame}
+
+% ==========================================
+% SLAJD 10: Podsumowanie
+% ==========================================
+\begin{frame}
+    \frametitle{Podsumowanie}
+    
+    \begin{enumerate}
+        \item Wybór odpowiedniego algorytmu zależy od struktury grafu oraz znaku wag krawędzi.
+        \item \textbf{Algorytm Dijkstry} jest optymalnym wyborem dla grafów bez ujemnych krawędzi, osiągając czas $O(E + V \log V)$.
+        \item \textbf{Algorytm Bellmana-Forda} radzi sobie z ujemnymi wagami i wykrywa ujemne cykle kosztem wyższej złożoności $O(V \cdot E)$.
+    \end{enumerate}
+    
+    \vspace{0.5cm}
+    \centering
+    \Large \textbf{Dziękuję za uwagę!}
+\end{frame}
+
+\end{document}
