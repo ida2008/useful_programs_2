@@ -1,0 +1,339 @@
+\documentclass[a4paper,11pt]{article}
+
+% Kodowanie i język polski
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+
+% Pakiety matematyczne i graficzne
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{xcolor}
+
+% Ustawienia marginesów
+\geometry{margin=2.2cm}
+
+% Definicje środowisk dla przejrzystości
+\newenvironment{tresc}{
+    \noindent\textbf{\color{blue!60!black}Treść zadania:}\par\noindent\itshape
+}{\par\vspace{0.3cm}}
+
+\newenvironment{teoria}{
+    \noindent\textbf{\color{teal!70!black}Najważniejsze wzory i teoria:}\par\noindent
+}{\par\vspace{0.3cm}}
+
+\newenvironment{rozwiazanie}{
+    \noindent\textbf{\color{black}Rozwiązanie krok po kroku:}\par\noindent
+}{\par\vspace{0.6cm}\hrule\vspace{0.6cm}}
+
+\title{\textbf{ALGEBRA -- I rok Fizyki (tok A)} \\ Lista 6: Relacje i grupy}
+\author{Opracowanie rozwiązań}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% =========================================================================
+% ZADANIE 1
+% =========================================================================
+\section*{Zadanie 1}
+
+\begin{tresc}
+Przedstaw graficznie następujące relacje $R$ w zbiorze liczb rzeczywistych:
+\begin{enumerate}[label=(\alph*)]
+    \item $x R y \Leftrightarrow x^2 + y^2 < 1$
+    \item $x R y \Leftrightarrow x - y \ge 1$
+    \item $x R y \Leftrightarrow |x| < y$
+    \item $x R y \Leftrightarrow x = y \lor x = -y$
+\end{enumerate}
+Które z nich są zwrotne? symetryczne? przechodnie?
+\end{tresc}
+
+\begin{teoria}
+Niech $R \subseteq X \times X$ będzie relacją w zbiorze $X$. Relacja $R$ jest:
+\begin{itemize}
+    \item \textbf{zwrotna}, gdy $\forall_{x \in X} \; x R x$ (na wykresie w $\mathbb{R}^2$ zawiera całą prostą $y = x$),
+    \item \textbf{symetryczna}, gdy $\forall_{x, y \in X} \; (x R y \Rightarrow y R x)$ (wykres jest symetryczny względem prostej $y = x$),
+    \item \textbf{przechodnia}, gdy $\forall_{x, y, z \in X} \; (x R y \land y R z \Rightarrow x R z)$.
+\end{itemize}
+\end{teoria}
+
+\begin{rozwiazanie}
+\textbf{Interpretacja graficzna (w układzie współrzędnych $\mathbb{R}^2$):}
+\begin{enumerate}[label=(\alph*)]
+    \item $x^2 + y^2 < 1$ -- wnętrze koła o środku w punkcie $(0,0)$ i promieniu $r = 1$ (bez brzegu).
+    \item $x - y \ge 1 \Leftrightarrow y \le x - 1$ -- półpłaszczyzna leżąca poniżej prostej $y = x - 1$ wraz z tą prostą.
+    \item $|x| < y \Leftrightarrow y > |x|$ -- obszar znajdujący się ściśle powyżej ramion wykresu funkcji $y = |x|$ (bez samej łamanej).
+    \item $x = y \lor x = -y \Leftrightarrow y = x \lor y = -x$ -- suma dwóch prostych przechodzących przez początek układu współrzędnych (przekątnych ćwiartek).
+\end{enumerate}
+
+\vspace{0.2cm}
+\textbf{Badanie własności relacji:}
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Relacja $x^2 + y^2 < 1$:}
+    \begin{itemize}
+        \item \emph{Zwrotność:} \textbf{Nie}. Dla $x = 1$ mamy $1^2 + 1^2 = 2 \not< 1$.
+        \item \emph{Symetryczność:} \textbf{Tak}. Jeśli $x^2 + y^2 < 1$, to z przemienności dodawania $y^2 + x^2 < 1$.
+        \item \emph{Przechodniość:} \textbf{Nie}. Kontrprzykład: $x = 0{,}8$, $y = 0$, $z = 0{,}8$. Wtedy $0{,}8^2 + 0^2 = 0{,}64 < 1$ oraz $0^2 + 0{,}8^2 = 0{,}64 < 1$, ale $0{,}8^2 + 0{,}8^2 = 1{,}28 \not< 1$.
+    \end{itemize}
+
+    \item \textbf{Relacja $x - y \ge 1$:}
+    \begin{itemize}
+        \item \emph{Zwrotność:} \textbf{Nie}. Dla dowolnego $x \in \mathbb{R}$ mamy $x - x = 0 \not\ge 1$.
+        \item \emph{Symetryczność:} \textbf{Nie}. Dla $x = 2, y = 0$ zachodzi $2 - 0 = 2 \ge 1$, ale $0 - 2 = -2 \not\ge 1$.
+        \item \emph{Przechodniość:} \textbf{Tak}. Załóżmy, że $x - y \ge 1$ oraz $y - z \ge 1$. Dodając nierówności stronami: $(x - y) + (y - z) \ge 2 \Rightarrow x - z \ge 2 \ge 1$.
+    \end{itemize}
+
+    \item \textbf{Relacja $|x| < y$:}
+    \begin{itemize}
+        \item \emph{Zwrotność:} \textbf{Nie}. Dla $x = 0$ mamy $|0| < 0$, co jest fałszem ($0 \not< 0$).
+        \item \emph{Symetryczność:} \textbf{Nie}. Dla $x = 0, y = 1$ zachodzi $|0| < 1$, ale $|1| < 0$ jest fałszem.
+        \item \emph{Przechodniość:} \textbf{Tak}. Jeśli $|x| < y$ oraz $|y| < z$, to korzystając z własności $y \le |y|$, otrzymujemy ciąg nierówności: $|x| < y \le |y| < z \Rightarrow |x| < z$.
+    \end{itemize}
+
+    \item \textbf{Relacja $x = y \lor x = -y$ (czyli $|x| = |y|$):}
+    \begin{itemize}
+        \item \emph{Zwrotność:} \textbf{Tak}. Dla każdego $x \in \mathbb{R}$ zachodzi $|x| = |x|$.
+        \item \emph{Symetryczność:} \textbf{Tak}. Jeśli $|x| = |y|$, to $|y| = |x|$.
+        \item \emph{Przechodniość:} \textbf{Tak}. Jeśli $|x| = |y|$ oraz $|y| = |z|$, to $|x| = |z|$.
+    \end{itemize}
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Relacja} & \textbf{Zwrotna} & \textbf{Symetryczna} & \textbf{Przechodnia} \\
+\midrule
+(a) $x^2 + y^2 < 1$ & Nie & Tak & Nie \\
+(b) $x - y \ge 1$ & Nie & Nie & Tak \\
+(c) $|x| < y$ & Nie & Nie & Tak \\
+(d) $x = y \lor x = -y$ & Tak & Tak & Tak \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{rozwiazanie}
+
+% =========================================================================
+% ZADANIE 2
+% =========================================================================
+\section*{Zadanie 2}
+
+\begin{tresc}
+W zbiorze dwuelementowym $\{1, 2\}$ wyznacz wszystkie relacje i pogrupuj je według własności: zwrotne, symetryczne, przechodnie.
+\end{tresc}
+
+\begin{teoria}
+Relacją w zbiorze $X = \{1, 2\}$ nazywamy dowolny podzbiór iloczynu kartezjańskiego:
+\[
+X \times X = \{(1,1), (1,2), (2,1), (2,2)\}
+\]
+Ponieważ $|X \times X| = 4$, wszystkich możliwych relacji w tym zbiorze jest $2^4 = 16$.
+\begin{itemize}
+    \item Relacja $R$ jest \textbf{zwrotna} $\iff \{(1,1), (2,2)\} \subseteq R$.
+    \item Relacja $R$ jest \textbf{symetryczna} $\iff ((1,2) \in R \Leftrightarrow (2,1) \in R)$.
+    \item Relacja $R$ jest \textbf{przechodnia} $\iff$ nie zachodzi sytuacja, w której pary $(a,b)$ i $(b,c)$ należą do $R$, a para $(a,c)$ nie należy do $R$.
+\end{itemize}
+\end{teoria}
+
+\begin{rozwiazanie}
+Poniżej zestawiono wszystkie $16$ relacji wraz z ich własnościami (Z -- zwrotna, S -- symetryczna, P -- przechodnia):
+
+\begin{center}
+\begin{tabular}{clccc}
+\toprule
+\textbf{Nr} & \textbf{Relacja $R$} & \textbf{Z} & \textbf{S} & \textbf{P} \\
+\midrule
+$R_1$ & $\emptyset$ & Nie & Tak & Tak \\
+$R_2$ & $\{(1,1)\}$ & Nie & Tak & Tak \\
+$R_3$ & $\{(2,2)\}$ & Nie & Tak & Tak \\
+$R_4$ & $\{(1,2)\}$ & Nie & Nie & Tak \\
+$R_5$ & $\{(2,1)\}$ & Nie & Nie & Tak \\
+$R_6$ & $\{(1,1), (2,2)\}$ & Tak & Tak & Tak \\
+$R_7$ & $\{(1,1), (1,2)\}$ & Nie & Nie & Tak \\
+$R_8$ & $\{(1,1), (2,1)\}$ & Nie & Nie & Tak \\
+$R_9$ & $\{(2,2), (1,2)\}$ & Nie & Nie & Tak \\
+$R_{10}$ & $\{(2,2), (2,1)\}$ & Nie & Nie & Tak \\
+$R_{11}$ & $\{(1,2), (2,1)\}$ & Nie & Tak & Nie \\
+$R_{12}$ & $\{(1,1), (2,2), (1,2)\}$ & Tak & Nie & Tak \\
+$R_{13}$ & $\{(1,1), (2,2), (2,1)\}$ & Tak & Nie & Tak \\
+$R_{14}$ & $\{(1,1), (1,2), (2,1)\}$ & Nie & Tak & Nie \\
+$R_{15}$ & $\{(2,2), (1,2), (2,1)\}$ & Nie & Tak & Nie \\
+$R_{16}$ & $\{(1,1), (1,2), (2,1), (2,2)\}$ & Tak & Tak & Tak \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Podsumowanie grupowania:}
+\begin{itemize}
+    \item \textbf{Zwrotne (4 relacje):} $R_6, R_{12}, R_{13}, R_{16}$.
+    \item \textbf{Symetryczne (8 relacji):} $R_1, R_2, R_3, R_6, R_{11}, R_{14}, R_{15}, R_{16}$.
+    \item \textbf{Przechodnie (13 relacji):} wszystkie oprócz $R_{11}, R_{14}, R_{15}$ (w tych trzech występują pary $(1,2)$ i $(2,1)$, lecz brakuje $(1,1)$ lub $(2,2)$).
+\end{itemize}
+\end{rozwiazanie}
+
+% =========================================================================
+% ZADANIE 3
+% =========================================================================
+\section*{Zadanie 3}
+
+\begin{tresc}
+Niech $A, B, C, \dots$ będą podzbiorami zbioru $\{1, 2, 3\}$. W rodzinie tych podzbiorów wprowadźmy relację $A R B \Leftrightarrow |A| = |B|$, gdzie $|X|$ oznacza ilość elementów zbioru $X$. Sprawdź czy relacja $R$ jest relacją równoważności. Wyznacz klasę abstrakcji tej relacji $[\{2, 3\}]_R$.
+\end{tresc}
+
+\begin{teoria}
+Relacja $R$ w zbiorze $\mathcal{X}$ jest \textbf{relacją równoważności}, jeśli jest jednocześnie zwrotna, symetryczna i przechodnia.
+
+\textbf{Klasą abstrakcji} elementu $a \in \mathcal{X}$ względem relacji równoważności $R$ nazywamy zbiór wszystkich elementów będących z nim w relacji:
+\[
+[a]_R = \{ x \in \mathcal{X} : x R a \}
+\]
+\end{teoria}
+
+\begin{rozwiazanie}
+Niech $\mathcal{P}(\{1,2,3\})$ oznacza rodzinę wszystkich podzbiorów zbioru $\{1,2,3\}$.
+
+\textbf{1. Sprawdzenie warunków relacji równoważności:}
+\begin{itemize}
+    \item \textbf{Zwrotność:} Dla każdego podzbioru $A \subseteq \{1,2,3\}$ liczba jego elementów jest równa samej sobie: $|A| = |A|$, zatem $A R A$. Relacja jest zwrotna.
+    \item \textbf{Symetryczność:} Jeśli $A R B$, to $|A| = |B|$. Z symetrii równości liczb naturalnych wynika $|B| = |A|$, czyli $B R A$. Relacja jest symetryczna.
+    \item \textbf{Przechodniość:} Jeśli $A R B$ oraz $B R C$, to $|A| = |B|$ oraz $|B| = |C|$. Stąd $|A| = |C|$, więc $A R C$. Relacja jest przechodnia.
+\end{itemize}
+\textbf{Wniosek:} Relacja $R$ jest relacją równoważności.
+
+\vspace{0.2cm}
+\textbf{2. Wyznaczenie klasy abstrakcji $[\{2,3\}]_R$:} \\
+Liczba elementów zbioru $\{2,3\}$ wynosi $|\{2,3\}| = 2$. Klasę abstrakcji tworzą wszystkie podzbiory zbioru $\{1,2,3\}$, które mają dokładnie 2 elementy:
+\[
+[\{2,3\}]_R = \big\{ \{1,2\}, \; \{1,3\}, \; \{2,3\} \big\}
+\]
+\end{rozwiazanie}
+
+% =========================================================================
+% ZADANIE 4
+% =========================================================================
+\section*{Zadanie 4}
+
+\begin{tresc}
+Udowodnij, że poniższe relacje są typu równoważnościowego i wyznacz ich klasy abstrakcji:
+\begin{enumerate}[label=(\alph*)]
+    \item $p R q \Leftrightarrow p \parallel q$, gdzie $p, q$ są prostymi w przestrzeni $3D$,
+    \item $\vec{a} R \vec{b} \Leftrightarrow \vec{a} \uparrow\uparrow \vec{b}$, gdzie $|\vec{a}| = |\vec{b}|$ i $\vec{a}, \vec{b}$ są zaczepionymi wektorami w $\mathbb{R}^n$,
+    \item $(n, m) R (\tilde{n}, \tilde{m}) \Leftrightarrow n + \tilde{m} = \tilde{n} + m$, gdzie $n, m, \tilde{n}, \tilde{m}$ są naturalne.
+\end{enumerate}
+\end{tresc}
+
+\begin{teoria}
+Aby wykazać, że relacja jest typu równoważnościowego, dowodzimy jej zwrotności, symetryczności i przechodniości. Wyznaczenie klas abstrakcji polega na opisaniu zbiorów elementów nierozróżnialnych ze względu na daną relację (dzielących zbiór wyjściowy na rozłączne podzbiory).
+\end{teoria}
+
+\begin{rozwiazanie}
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Równoległość prostych w $\mathbb{R}^3$ ($p \parallel q$):}
+    \begin{itemize}
+        \item \emph{Dowód:} Każda prosta jest równoległa do samej siebie ($p \parallel p$ -- zwrotność). Jeśli $p \parallel q$, to $q \parallel p$ (symetryczność). W przestrzeni 3D równoległość prostych jest przechodnia: jeśli $p \parallel q$ i $q \parallel r$, to $p \parallel r$. Zatem $R$ jest relacją równoważności.
+        \item \emph{Klasy abstrakcji:} Klasą abstrakcji prostej $p$ jest \textbf{pęk prostych równoległych} do $p$ (zbiór wszystkich prostych w przestrzeni 3D mających ten sam kierunek co prosta $p$).
+    \end{itemize}
+
+    \item \textbf{Wektory zaczepione o tym samym kierunku, zwrocie i długości ($\vec{a} \uparrow\uparrow \vec{b}$ oraz $|\vec{a}| = |\vec{b}|$):}
+    \begin{itemize}
+        \item \emph{Dowód:} Wektor $\vec{a}$ ma ten sam kierunek, zwrot i długość co $\vec{a}$ (zwrotność). Jeśli $\vec{a}$ ma ten sam zwrot i długość co $\vec{b}$, to $\vec{b}$ ma ten sam zwrot i długość co $\vec{a}$ (symetryczność). Zgodność kierunku, zwrotu i długości jest również relacją przechodnią. (Uwaga: dla wektora zerowego $\vec{0}$ jedynym wektorem o tej samej długości jest $\vec{0}$, więc $\vec{0} R \vec{0}$).
+        \item \emph{Klasy abstrakcji:} Klasą abstrakcji wektora zaczepionego $\vec{a}$ jest zbiór wszystkich wektorów zaczepionych w dowolnych punktach przestrzeni $\mathbb{R}^n$, które mają tę samą długość, kierunek i zwrot co $\vec{a}$ -- w geometrii i fizyce nazywamy to \textbf{wektorem swobodnym}.
+    \end{itemize}
+
+    \item \textbf{Relacja $(n, m) R (\tilde{n}, \tilde{m}) \Leftrightarrow n + \tilde{m} = \tilde{n} + m$ w zbiorze $\mathbb{N} \times \mathbb{N}$:}
+    \begin{itemize}
+        \item \emph{Zwrotność:} $n + m = n + m \Rightarrow (n, m) R (n, m)$.
+        \item \emph{Symetryczność:} Jeśli $n + \tilde{m} = \tilde{n} + m$, to $\tilde{n} + m = n + \tilde{m} \Rightarrow (\tilde{n}, \tilde{m}) R (n, m)$.
+        \item \emph{Przechodniość:} Niech $(n, m) R (\tilde{n}, \tilde{m})$ oraz $(\tilde{n}, \tilde{m}) R (k, l)$. Oznacza to:
+        \[
+        n + \tilde{m} = \tilde{n} + m \quad \text{oraz} \quad \tilde{n} + l = k + \tilde{m}
+        \]
+        Dodając oba równania stronami:
+        \[
+        n + \tilde{m} + \tilde{n} + l = \tilde{n} + m + k + \tilde{m}
+        \]
+        Odejmując obustronnie $(\tilde{m} + \tilde{n})$, otrzymujemy $n + l = k + m$, czyli $(n, m) R (k, l)$.
+        \item \emph{Klasy abstrakcji:} Warunek $n + \tilde{m} = \tilde{n} + m$ jest równoważny równości różnic: $n - m = \tilde{n} - \tilde{m}$. Każda klasa abstrakcji $[(n, m)]_R$ składa się ze wszystkich par liczb naturalnych o tej samej różnicy $k = n - m \in \mathbb{Z}$. Jest to formalna konstrukcja \textbf{zbioru liczb całkowitych $\mathbb{Z}$}.
+    \end{itemize}
+\end{enumerate}
+\end{rozwiazanie}
+
+% =========================================================================
+% ZADANIE 5
+% =========================================================================
+\section*{Zadanie 5}
+
+\begin{tresc}
+Które z poniższych zbiorów z podanymi działaniami są grupami? Określ element jednostkowy i odwrotny w takim przypadku:
+\begin{enumerate}[label=(\alph*)]
+    \item $(\mathbb{N}, +)$ \hspace{1.5cm} (e) $(\mathbb{Q} \setminus \{0\}, \times)$
+    \item $(\mathbb{Z}, +)$ \hspace{1.55cm} (f) $(\mathbb{Q}, +)$
+    \item $(\mathbb{N}, \times)$ \hspace{1.5cm} (g) $(\mathbb{R}, +)$
+    \item $(\mathbb{Z}_+, \times)$ \hspace{1.4cm} (h) $(P_n(x), +)$
+\end{enumerate}
+\end{tresc}
+
+\begin{teoria}
+Para $(G, *)$, gdzie $G$ jest niepustym zbiorem, a $* : G \times G \to G$ jest działaniem wewnętrznym, tworzy \textbf{grupę}, gdy spełnione są trzy aksjomaty:
+\begin{enumerate}
+    \item \textbf{Łączność:} $\forall_{a,b,c \in G} \; (a * b) * c = a * (b * c)$.
+    \item \textbf{Istnienie elementu neutralnego (jednostkowego) $e \in G$:} $\forall_{a \in G} \; a * e = e * a = a$.
+    \item \textbf{Istnienie elementu odwrotnego:} $\forall_{a \in G} \exists_{a^{-1} \in G} \; a * a^{-1} = a^{-1} * a = e$.
+\end{enumerate}
+\end{teoria}
+
+\begin{rozwiazanie}
+(Zakładamy konwencję $\mathbb{N} = \{1, 2, 3, \dots\}$ lub $\{0, 1, 2, \dots\}$ -- w obu przypadkach wynik dla $(\mathbb{N},+)$ i $(\mathbb{N},\times)$ jest identyczny; $\mathbb{Z}_+ = \{1, 2, 3, \dots\}$ oznacza liczby całkowite dodatnie, a $P_n(x)$ to zbiór wielomianów stopnia co najwyżej $n$ o współczynnikach rzeczywistych).
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{$(\mathbb{N}, +)$ -- NIE jest grupą.} \\
+    Nawet jeśli przyjmiemy $0 \in \mathbb{N}$ (wtedy $e = 0$), to dla $a = 2 \in \mathbb{N}$ element odwrotny wynosi $-2 \notin \mathbb{N}$.
+
+    \item \textbf{$(\mathbb{Z}, +)$ -- JEST grupą.}
+    \begin{itemize}
+        \item Dodawanie liczb całkowitych jest wewnętrzne i łączne.
+        \item Element neutralny: $e = 0 \in \mathbb{Z}$.
+        \item Element odwrotny do $a \in \mathbb{Z}$: $a^{-1} = -a \in \mathbb{Z}$.
+    \end{itemize}
+
+    \item \textbf{$(\mathbb{N}, \times)$ -- NIE jest grupą.} \\
+    Elementem neutralnym mnożenia jest $e = 1$, ale dla $a = 2 \in \mathbb{N}$ element odwrotny wynosi $\frac{1}{2} \notin \mathbb{N}$.
+
+    \item \textbf{$(\mathbb{Z}_+, \times)$ -- NIE jest grupą.} \\
+    Zbiór $\mathbb{Z}_+ = \{1, 2, 3, \dots\}$ pokrywa się z $\mathbb{N}$ (bez zera). Brak elementów odwrotnych dla liczb większych od $1$ (np. dla $2$ odwrotnością jest $\frac{1}{2} \notin \mathbb{Z}_+$).
+
+    \item \textbf{$(\mathbb{Q} \setminus \{0\}, \times)$ -- JEST grupą.}
+    \begin{itemize}
+        \item Iloczyn dwóch niezerowych liczb wymiernych jest niezerową liczbą wymierną; mnożenie jest łączne.
+        \item Element neutralny: $e = 1 \in \mathbb{Q} \setminus \{0\}$.
+        \item Element odwrotny do $q = \frac{p}{r} \neq 0$: $q^{-1} = \frac{r}{p} \in \mathbb{Q} \setminus \{0\}$.
+    \end{itemize}
+
+    \item \textbf{$(\mathbb{Q}, +)$ -- JEST grupą.}
+    \begin{itemize}
+        \item Dodawanie liczb wymiernych jest wewnętrzne i łączne.
+        \item Element neutralny: $e = 0 \in \mathbb{Q}$.
+        \item Element odwrotny do $q \in \mathbb{Q}$: $q^{-1} = -q \in \mathbb{Q}$.
+    \end{itemize}
+
+    \item \textbf{$(\mathbb{R}, +)$ -- JEST grupą.}
+    \begin{itemize}
+        \item Dodawanie liczb rzeczywistych jest wewnętrzne i łączne.
+        \item Element neutralny: $e = 0 \in \mathbb{R}$.
+        \item Element odwrotny do $x \in \mathbb{R}$: $x^{-1} = -x \in \mathbb{R}$.
+    \end{itemize}
+
+    \item \textbf{$(P_n(x), +)$ -- JEST grupą} (gdzie $P_n(x)$ to zbiór wielomianów stopnia $\le n$).
+    \begin{itemize}
+        \item Suma dwóch wielomianów stopnia co najwyżej $n$ jest wielomianem stopnia co najwyżej $n$ (działanie jest wewnętrzne) oraz dodawanie wielomianów jest łączne.
+        \item Element neutralny: wielomian zerowy $W_0(x) \equiv 0$.
+        \item Element odwrotny do wielomianu $W(x) = \sum_{k=0}^n a_k x^k$: wielomian przeciwny $-W(x) = \sum_{k=0}^n (-a_k) x^k \in P_n(x)$.
+    \end{itemize}
+\end{enumerate}
+\end{rozwiazanie}
+
+\end{document}
