@@ -1,0 +1,195 @@
+% a mashup of hipstercv, friggeri and twenty cv
+% https://www.latextemplates.com/template/twenty-seconds-resumecv
+% https://www.latextemplates.com/template/friggeri-resume-cv
+
+\documentclass[lighthipster]{simplehipstercv}
+% available options are: darkhipster, lighthipster, pastel, allblack, grey, verylight, withoutsidebar
+% withoutsidebar
+\usepackage[utf8]{inputenc}
+\usepackage[default]{raleway}
+\usepackage[margin=1cm, a4paper]{geometry}
+
+
+%------------------------------------------------------------------ Variablen
+
+\newlength{\rightcolwidth}
+\newlength{\leftcolwidth}
+\setlength{\leftcolwidth}{0.23\textwidth}
+\setlength{\rightcolwidth}{0.75\textwidth}
+
+%------------------------------------------------------------------
+\title{New Simple CV}
+\author{\LaTeX{} Ninja}
+\date{June 2019}
+
+\pagestyle{empty}
+\begin{document}
+
+
+\thispagestyle{empty}
+%-------------------------------------------------------------
+
+\section*{Start}
+
+\simpleheader{headercolour}{Sherlock}{Holmes}{}{white}
+
+
+
+%------------------------------------------------
+
+% this has to be here so the paracols starts..
+\subsection*{}
+\vspace{4em}
+
+\setlength{\columnsep}{1.5cm}
+\columnratio{0.23}[0.75]
+\begin{paracol}{2}
+\hbadness5000
+%\backgroundcolor{c[1]}[rgb]{1,1,0.8} % cream yellow for column-1 %\backgroundcolor{g}[rgb]{0.8,1,1} % \backgroundcolor{l}[rgb]{0,0,0.7} % dark blue for left margin
+
+\paracolbackgroundoptions
+
+% 0.9,0.9,0.9 -- 0.8,0.8,0.8
+
+
+\footnotesize
+{\setasidefontcolour
+\flushright
+\begin{center}
+    \roundpic{sherlock.png}
+\end{center}
+
+\bg{cvgreen}{white}{O mnie}\\[0.5em]
+
+{Jedyny na świecie detektyw konsultant z wieloletnim doświadczeniem w rozwiązywaniu spraw uznanych przez policję za niemożliwe. Specjalizuję się w nauce o dedukcji, kryminalistyce i profilowaniu. Zlecenia rutynowe (np. sprawy rozwodowe) odrzucam z zasady.}
+\bigskip
+
+\bg{cvgreen}{white}{Dane osobowe} \\[0.5em]
+Sherlock Holmes
+
+Narodowość: Brytyjska
+
+Data urodzenia: 06.01.1854
+
+\bigskip
+
+\bg{cvgreen}{white}{Obszary specjalizacji} \\[0.5em]
+
+Dedukcja ~•~ Kryminalistyka ~•~ Toksykologia ~•~ Charakteryzacja
+
+\bigskip
+
+
+
+\bigskip
+
+\bg{cvgreen}{white}{Zainteresowania}\\[0.5em]
+
+Gra na skrzypcach (improwizacje oraz utwory Paganiniego), reaktywne eksperymenty chemiczne, pszczelarstwo w Sussex Downs.
+\bigskip
+
+
+\vspace{4em}
+
+\infobubble{\faAt}{cvgreen}{white}{deduction.co.uk}
+\infobubble{\faTwitter}{cvgreen}{white}{@sholmes221b}
+\infobubble{\faFacebook}{cvgreen}{white}{Sherlock Holmes}
+\infobubble{\faGithub}{cvgreen}{white}{bakerstreet-archive}
+
+\phantom{turn the page}
+
+\phantom{turn the page}
+}
+%-----------------------------------------------------------
+\switchcolumn
+
+\small
+\section*{Podsumowanie Doświadczenia}
+
+\begin{tabular}{r| p{0.5\textwidth} c}
+    \cvevent{1881–obecnie}{Niezależny Detektyw Konsultant — GŁÓWNY ŚLEDCZY}{221B Baker Street}{Londyn \color{cvred}}{Rozwiązywanie zagadek kryminalnych o najwyższym stopniu złożoności (morderstwa, szantaże, kradzieże wagi państwowej) dla osób prywatnych, koronowanych głów Europy oraz rządu brytyjskiego. Wsparcie Scotland Yardu w śledztwach znajdujących się w impasie.}{pusty.png} \\
+    \cvevent{1878–1881}{Niezależny Badacz i Chemik Analityczny}{LABORATORIUM · St. Bartholomew’s Hospital}{Londyn \color{cvred}}{Prowadzenie badań z zakresu chemii organicznej i toksykologii. Opracowanie autorskiego odczynnika reagującego wyłącznie z ludzką hemoglobiną, umożliwiającego wykrywanie starych śladów krwi.}{pusty.png}
+\end{tabular}
+\vspace{3em}
+
+\begin{minipage}[t]{0.35\textwidth}
+\section*{Wykształcenie}
+\begin{tabular}{r p{0.6\textwidth} c}
+    \cvdegree{1877}{Chemia i Anatomia}{Studia indywidualne}{Londyn \color{headerblue}}{}{disney.png} \\
+    \cvdegree{1876}{Toksykologia i Nauki Przyrodnicze}{Kursy badawcze}{Oksford/Cambridge \color{headerblue}}{}{medal.jpeg} \\
+    \cvdegree{1875}{Muzykologia i Szermierka}{Edukacja prywatna}{Wielka Brytania \color{headerblue}}{}{medal.jpeg}
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}
+\section*{Umiejętności śledcze}
+\begin{tabular}{r @{\hspace{0.5em}}l}
+     \bg{skilllabelcolour}{iconcolour}{defukcja} &  \barrule{0.4}{0.5em}{cvpurple}\\
+     \bg{skilllabelcolour}{iconcolour}{toksykologia} & \barrule{0.55}{0.5em}{cvgreen} \\
+     \bg{skilllabelcolour}{iconcolour}{charakteryzacja} & \barrule{0.5}{0.5em}{cvpurple} \\
+     \bg{skilllabelcolour}{iconcolour}{balistyka} & \barrule{0.25}{0.5em}{cvpurple} \\
+     \bg{skilllabelcolour}{iconcolour}{literatura} & \barrule{0.1}{0.5em}{cvpurple} \\
+\end{tabular}
+\end{minipage}
+
+\section*{Curriculum}
+\begin{tabular}{r| p{0.5\textwidth} c}
+    \cvevent{1890-1894}{Operacje pod przykryciem — AGENT TERENOWY}{}{Europa, Tybet \color{cvred}}{Rozbicie siatki przestępczej prof. Jamesa Moriarty’ego oraz neutralizacja jej kluczowych członków (m.in. płk. Sebastiana Morana) dzięki biegłości w charakteryzacji i walce wręcz.}{disney.png} \\
+    \cvevent{1881–1891}{Nieoficjalny Konsultant New Scotland Yardu — DORADCA }{}{Londyn \color{cvred}}{Stała współpraca z inspektorami Lestrade’em, Gregsonem i Hopkinsem; identyfikacja sprawców na podstawie mikrośladów (140 odmian popiołu tytoniowego, profile glebowe Londynu) oraz zarządzanie siecią informatorów (Baker Street Irregulars).}{medal.jpeg} \\
+\end{tabular}
+\vspace{3em}
+
+\begin{minipage}[t]{0.3\textwidth}
+\section*{Wyróżnienia i Zlecenia specjalne}
+\begin{tabular}{>{\footnotesize\bfseries}r >{\footnotesize}p{0.55\textwidth}}
+    1888 & Szmaragdowy pierścień od Króla Czech (sprawa Ireny Adler) \\
+    1895 & Wyróżnienie Rządu JKM (odzyskanie planów Bruce-Partington) \\
+    1902 & Zlecenie specjalne w sprawie rodu Baskerville’ów
+\end{tabular}
+\bigskip
+
+\section*{Języki}
+\begin{tabular}{l | ll}
+\textbf{Angielski} & C2 & {\phantom{x}\footnotesize język ojczysty} \\
+\textbf{Francuski} & C2 & \icon{\faCircle}{cvgreen}{\tiny}\icon{\faCircle}{cvgreen}{\tiny}\icon{\faCircle}{cvgreen}{\tiny}\icon{\faCircle}{cvgreen}{\tiny} \\
+\textbf{Niemiecki} & C1 & \pictofraction{\faCircle}{cvgreen}{3}{black!30}{1}{\tiny} \\
+\textbf{Łacina} & C1 & \pictofraction{\faCircle}{cvgreen}{3}{black!30}{1}{\tiny}
+\end{tabular}
+\bigskip
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}
+\section*{Publikacje}
+\begin{tabular}{>{\footnotesize\bfseries}r >{\footnotesize}p{0.7\textwidth}}
+    1881 & \emph{O rozróżnianiu popiołów z różnych gatunków tytoniu (monografia 140 odmian).}, Londyn Printing Press. \\
+    1885 & \emph{O wpływie wykonywanego zawodu na kształt dłoni.}, Studium kryminalistyczne. \\
+    1890 & \emph{O polifonicznych motetach Lassusa.}, Rozprawa muzykologiczna. \\
+\end{tabular}
+\bigskip
+
+\section*{Wystąpnienia i Wykłady}
+\begin{tabular}{>{\footnotesize\bfseries}r >{\footnotesize}p{0.6\textwidth}}
+   List. 1889 & ``Zastosowanie odczynnika hemoglobinowego w kryminalistyce'', at: \emph{wykład pokazowy w St. Bartholomew’s Hospital} w Londynie.
+\end{tabular}
+\end{minipage}
+
+
+
+
+
+
+\vfill{} % Whitespace before final footer
+
+%----------------------------------------------------------------------------------------
+%	FINAL FOOTER
+%----------------------------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\begin{minipage}[t]{\rightcolwidth}
+\begin{center}\fontfamily{\sfdefault}\selectfont \color{black!70}
+{\small Sherlock Holmes \icon{\faEnvelopeO}{cvgreen}{} 221B Baker Street \icon{\faMapMarker}{cvgreen}{} Londyn \icon{\faPhone}{cvgreen}{} +44 20 7946 0221 \newline\icon{\faAt}{cvgreen}{} \protect\url{s.holmes@deduction-consulting.co.uk}
+}
+\end{center}
+\end{minipage}
+
+\end{paracol}
+
+\end{document}
