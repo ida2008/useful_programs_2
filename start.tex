@@ -1,0 +1,165 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[polish, english]{babel}
+\babelprovide[main, import, onchar=ids fonts]{polish}
+\babelprovide[import]{english}
+\babelfont{rm}{Noto Sans}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Konfiguracja linków
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+}
+
+% Konfiguracja listy zadań (checkboxów)
+\newlist{todolist}{itemize}{2}
+\setlist[todolist]{label=$\square$}
+\newcommand{\done}{\rlap{$\square$}{\raisebox{2pt}{\large\hspace{1pt}\checkmark}}%
+  \hspace{-2.5pt}}
+
+% Konfiguracja wyświetlania kodu Python
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
+
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+\lstset{style=pythonstyle}
+
+\usepackage{graphicx}
+\begin{document}
+
+\title{\textbf{OTO TYTUŁ}}
+\author{}
+\date{}
+\maketitle
+
+\section*{Piękna podsekcja}
+
+To jest pierwsza podsekcja z krótkim opisem. Dodano ją, aby dokument miał sensowny wstęp i lepiej prezentował strukturę treści.
+
+\subsection*{Druga cudna podsekcja}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Nazwa} & \textbf{Wartość} & \textbf{Uwagi} \\
+\midrule
+A & 10 & przykładowa wartość \\
+B & 20 & inna wartość \\
+C & 30 & kolejna wartość \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ten program to \textbf{bardzo} ciekawa rzecz. Tu można robić \textit{dużo} ciekawych rzeczy. Mogę, np. zrobić sobie listę moich \sout{nie} ulubionych owoców.
+
+\paragraph{OWOCE:}
+\begin{itemize}[label=-]
+    \item jabłka
+    \item truskawki
+    \item nektarynki
+    \item śliwki
+\end{itemize}
+
+Albo także listę gier w jakie gram:
+\begin{enumerate}
+    \item Genshin Impact
+    \item Omori
+    \item World of Warcraft
+    \item Wuthering Waves
+\end{enumerate}
+
+\paragraph{Moje figurki BSD:}
+\begin{todolist}
+    \item[\done] Nakahara Chuuuya
+    \item[\done] Dazai Osamu
+    \item[\done] Akutagawa Ryuunosuke
+    \item[\done] Nakajima Atsushi
+    \item Edogawa Ranpo
+\end{todolist}
+
+\vspace{0.5cm}
+
+A oto tajemniczy link, o którym wcale nic nie wiadomo gdzie on wiedzie.\\
+\href{http://colab.research.google.com}{Google Colab}
+
+\vspace{0.5cm}
+
+No i kod Pythona, bo \textbf{WHY NOT}:
+
+\begin{lstlisting}[language=Python]
+# Przykład: Analiza temperatury
+# Wczytanie danych
+temperatury = [15.2, 18.5, 17.8, 19.3, 16.7]
+dni = ["Pon", "Wto", "Śro", "Czw", "Ptk"]
+
+# Obliczenia
+srednia = sum(temperatury) / len(temperatury)
+max_temp = max(temperatury)
+min_temp = min(temperatury)
+
+# Wyświetlenie wyników
+print(f"Średnia temperatura: {srednia:.2f}°C")
+print(f"Temperatura maksymalna: {max_temp}°C")
+print(f"Temperatura minimalna: {min_temp}°C")
+\end{lstlisting}
+
+\vspace{0.5cm}
+
+Wzory matematyczne są tutaj, by pokazać poprawne formatowanie: $a^2 + b^2 = c^2$, $v = \frac{s}{t}$, $P = \pi r^2$, $E = mc^2$, $F = ma$.
+
+Kolejny wzór matematyczny, który nawet nie wiem co znaczy:
+\[
+s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}
+\]
+
+Dodatkowy wzór z analizy:
+\[
+\int_0^1 x^2\,dx = \frac{1}{3}
+\]
+
+Jeszcze jeden wzór geometryczny:
+\[
+A = \pi r^2
+\]
+
+\subsection*{Piękny wykres nieprawdaż?}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{wykres.png}
+    \caption{Rzut ukośny: porównanie z i bez oporu powietrza}
+    \label{fig:wykres}
+\end{figure}
+
+\end{document}
