@@ -6,4 +6,4 @@ https://ida2008.github.io/rzut/
 
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/rzut
+https://github.com/ida2008/rzut
