@@ -2,7 +2,7 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/rzut/
+https://ida2008.github.io/rzut/
 
 ## Repozytorium
 
