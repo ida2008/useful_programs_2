@@ -2,8 +2,8 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/api
+https://ida2008.github.io/api
 
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/api
+https://github.com/ida2008/api
